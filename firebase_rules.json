@@ -1,0 +1,59 @@
+{
+  "rules": {
+
+    "users": {
+      "$uid": {
+
+        // user_data: the user can read their own. No one can write directly
+        // from client – all writes go through the trusted backend.
+        "user_data": {
+          ".read":  "auth != null && auth.uid === $uid",
+          ".write": false
+        },
+
+        // auth sub-tree: completely locked down from client SDK
+        "auth": {
+          ".read":  false,
+          ".write": false
+        },
+
+        // social nodes: user can read their own
+        "following": {
+          ".read":  "auth != null && auth.uid === $uid",
+          ".write": false
+        },
+        "contents": {
+          ".read":  "auth != null && auth.uid === $uid",
+          ".write": false
+        },
+        "watched": {
+          ".read":  "auth != null && auth.uid === $uid",
+          ".write": false
+        },
+        "status": {
+          ".read":  "auth != null && auth.uid === $uid",
+          ".write": false
+        }
+      }
+    },
+
+    // username index: readable by any authenticated user (for checks),
+    // but not writable from clients
+    "usernames": {
+      ".read":  "auth != null",
+      ".write": false
+    },
+
+    // email index: locked to server-side only
+    "email_index": {
+      ".read":  false,
+      ".write": false
+    },
+
+    // Deny everything else by default
+    "$other": {
+      ".read":  false,
+      ".write": false
+    }
+  }
+}

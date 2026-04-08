@@ -1,0 +1,26 @@
+# ─────────────────────────────────────────────
+#  OmniGram Auth Backend – Python dependencies
+#  Install: pip install -r requirements.txt
+# ─────────────────────────────────────────────
+
+# Web framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+
+# Firebase Admin SDK (Realtime Database + Auth)
+firebase-admin==6.5.0
+
+# Data validation
+pydantic[email]==2.7.1
+
+# Environment variables
+python-dotenv==1.0.1
+
+# Rate limiting
+slowapi==0.1.9
+
+# HTTP client (used internally by firebase-admin)
+httpx==0.27.0
+
+# Optional: better JSON serialisation performance
+orjson==3.10.3
